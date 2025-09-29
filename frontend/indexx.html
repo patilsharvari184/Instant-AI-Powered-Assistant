@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resort Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+<div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-indigo-800 text-white p-5">
+        <h2 class="text-xl font-bold mb-4">Resort Dashboard</h2>
+        <div class="relative">
+            <button onclick="toggleDropdown()" class="bg-indigo-600 px-4 py-2 rounded w-full">Select Property</button>
+            <div id="dropdown" class="absolute bg-white text-black mt-2 rounded shadow-md hidden z-10 w-full">
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('Taj Mahal Palace', 'Mumbai, Maharashtra', 'Admin User', 'Manager 1')">Taj Mahal Palace</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('Umaid Bhawan Palace', 'Jodhpur, Rajasthan', 'Admin User', 'Manager 2')">Umaid Bhawan Palace</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('The Oberoi Udaivilas', 'Udaipur, Rajasthan', 'Admin User', 'Manager 3')">The Oberoi Udaivilas</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('ITC Grand Chola', 'Chennai, Tamil Nadu', 'Admin User', 'Manager 4')">ITC Grand Chola</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('The Leela Palace', 'New Delhi, Delhi', 'Admin User', 'Manager 5')">The Leela Palace</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('Falaknuma Palace', 'Hyderabad, Telangana', 'Admin User', 'Manager 6')">Falaknuma Palace</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('Evolve Back Resort', 'Kabini, Karnataka', 'Admin User', 'Manager 7')">Evolve Back Resort</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('The Gateway Hotel', 'Varanasi, Uttar Pradesh', 'Admin User', 'Manager 8')">The Gateway Hotel</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('Windflower Resort', 'Mysore, Karnataka', 'Admin User', 'Manager 9')">Windflower Resort</button>
+                <button class="block w-full text-left px-4 py-2 hover:bg-gray-100" onclick="selectHotel('Alila Diwa', 'Goa', 'Admin User', 'Manager 10')">Alila Diwa</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Section -->
+    <div class="flex-1 p-6 overflow-y-auto">
+        <!-- Selected Hotel Info -->
+        <div id="selected-hotel-info" class="bg-indigo-100 p-4 rounded-lg shadow mb-6 hidden"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <h2 class="text-lg font-semibold flex items-center gap-2">
+                🗓️ Upcoming Appointments 
+              </h2>
+              <p class="text-3xl font-bold mt-2 text-blue-700">38</p>
+              <p class="text-sm text-gray-500 mt-1">Appointments are upcoming</p>
+            </div>
+          
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <h2 class="text-lg font-semibold flex items-center gap-2">
+                🛏️ Pending Cleaning Tasks
+              </h2>
+              <p class="text-3xl font-bold mt-2 text-blue-600">15</p>
+              <p class="text-sm text-gray-500 mt-1">Rooms need to be clean</p>
+            </div>
+          
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <h2 class="text-lg font-semibold flex items-center gap-2">
+                📦 Inventory Items
+              </h2>
+              <p class="text-3xl font-bold mt-2 text-blue-600">50</p>
+              <p class="text-sm text-gray-500 mt-1">Items are present</p>
+            </div>
+          </div>
+          
+
+        <!-- Chatbot Section -->
+        <div class="mt-8">
+            <h2 class="text-xl font-bold mb-4">Chatbot</h2>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div id="chatbox" class="h-64 overflow-y-auto border p-4 bg-gray-50 rounded space-y-2"></div>
+                <div class="mt-4 flex">
+                    <input type="text" id="user-input" class="flex-1 p-2 border rounded-lg" placeholder="Ask something..." onkeypress="handleEnter(event)">
+                    <button onclick="sendQuery()" class="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-lg">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example Questions -->
+    <aside class="w-64 bg-gray-100 p-5 overflow-y-auto">
+        <h3 class="font-semibold mb-4">Example Questions</h3>
+        <ul class="space-y-2">
+            <li><button class="bg-gray-300 p-2 rounded w-full text-left" onclick="fillInput('Who is the assigned manager for each property?')">Who is the assigned manager for each property?</button></li>
+            <li><button class="bg-gray-300 p-2 rounded w-full text-left" onclick="fillInput('What are the email addresses of all managers?')">What are the email addresses of all managers?</button></li>
+            <li><button class="bg-gray-300 p-2 rounded w-full text-left" onclick="fillInput('What is the status of each scheduled appointment?')">What is the status of each scheduled appointment?</button></li>
+            <li><button class="bg-gray-300 p-2 rounded w-full text-left" onclick="fillInput('Which property has the lowest stock of a particular inventory item?')">Which property has the lowest stock of a particular inventory item?</button></li>
+            <li><button class="bg-gray-300 p-2 rounded w-full text-left" onclick="fillInput('What is the cleaning schedule for a specific property?')">What is the cleaning schedule for a specific property?</button></li>
+        </ul>
+    </aside>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetchDashboardData();
+    });
+
+    function toggleDropdown() {
+        document.getElementById("dropdown").classList.toggle("hidden");
+    }
+
+    function fillInput(question) {
+        document.getElementById("user-input").value = question;
+    }
+
+    function handleEnter(event) {
+        if (event.key === "Enter") {
+            sendQuery();
+        }
+    }
+
+    function selectHotel(name, location, admin, manager) {
+        const infoBox = document.getElementById("selected-hotel-info");
+        infoBox.innerHTML = `
+            <h2 class="text-xl font-bold">${name}</h2>
+            <p><strong>Location:</strong> ${location}</p>
+            <p><strong>Admin:</strong> ${admin}</p>
+            <p><strong>Manager:</strong> ${manager}</p>
+        `;
+        infoBox.classList.remove("hidden");
+    }
+
+    function fetchDashboardData() {
+        fetch("http://127.0.0.1:8000/dashboard-data")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("appointments-count").textContent = data.appointments;
+                document.getElementById("cleaning-count").textContent = data.cleaning;
+                document.getElementById("inventory-count").textContent = data.inventory;
+            })
+            .catch(error => console.error("Error fetching dashboard data:", error));
+    }
+
+    function sendQuery() {
+        let userInput = document.getElementById("user-input").value.trim();
+        if (!userInput) return;
+
+        let chatbox = document.getElementById("chatbox");
+        chatbox.innerHTML += `<div class='text-right'><p class='inline-block bg-indigo-500 text-white p-2 rounded-lg max-w-xs'>${userInput}</p></div>`;
+
+        document.getElementById("user-input").value = "";
+
+        fetch("http://127.0.0.1:8000/chatbot", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query: userInput })
+        })
+            .then(response => response.json())
+            .then(data => {
+                chatbox.innerHTML += `<div class='text-left'><p class='inline-block bg-gray-200 text-black p-2 rounded-lg max-w-xs'>${data.response}</p></div>`;
+                chatbox.scrollTop = chatbox.scrollHeight;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                chatbox.innerHTML += `<div class='text-left'><p class='inline-block bg-red-100 text-black p-2 rounded-lg max-w-xs'>Error connecting to server.</p></div>`;
+            });
+    }
+</script>
+</body>
+</html>
